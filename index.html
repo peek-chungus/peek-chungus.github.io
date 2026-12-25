@@ -25199,7 +25199,7 @@ const FACT='Orange light: the car you are watching. Click any car to watch it. C
 const numbers=()=>{$('drive-gen').textContent=gen;$('drive-best').textContent=sec(best);$('drive-fin').textContent=round(lastFin*100)+'%';chart()};
 const askTrack=(pts)=>{asked++;W.postMessage(pts?{k:'track',pts,id:asked}:{k:'track',seed:(Math.random()*2**31)|0,id:asked})};
 const clearTrails=()=>{gl.bindTexture(gl.TEXTURE_2D,hTex);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,K,N,gl.RGBA,gl.FLOAT,new Float32Array(K*N*4).fill(-1))};
-const startRace=()=>{if(w.t)keepLine();const ox=w.x[lead],oz=w.z[lead],on=w.t>0;C.lineUp(w);acc=over=0;lead=typeof follow==='number'?follow:0;if(on){cam.off[0]+=ox-w.x[lead];cam.off[2]+=oz-w.z[lead]}leadOut=0;dead.fill(0);outAt.fill(0);sparks.length=0;clearTrails();shown=gen};
+const startRace=()=>{if(w.t)keepLine();if(mode==='learn')big('');const ox=w.x[lead],oz=w.z[lead],on=w.t>0;C.lineUp(w);acc=over=0;lead=typeof follow==='number'?follow:0;if(on){cam.off[0]+=ox-w.x[lead];cam.off[2]+=oz-w.z[lead]}leadOut=0;dead.fill(0);outAt.fill(0);sparks.length=0;clearTrails();shown=gen};
 const setTrack=P=>{F0=P;const T=C.bake(P),nw=C.makeWorld(T);
   if(w){nw.genes.set(w.genes);for(let c=0;c<N-1;c++)C.grow(nw,c)}else C.randomise(nw,rand);w=nw;buildTrack(T);forget();box=[0,0];for(let i=0;i<T.n;i++){box[0]=max(box[0],abs(T.x[i]));box[1]=max(box[1],abs(T.z[i]))}pan[0]=pan[1]=0;best=0;lastFin=0;log=[];bestMe=bestAI=0;startRace();swoop=1.3;if(fast)train();numbers()};
 const train=()=>{job++;news=null;asking=false;W.postMessage({k:'train',P:F0,genes:w.genes.slice(),s:rand.s,id:job})};
@@ -25262,7 +25262,8 @@ const tick=()=>{ // one physics step on screen
     if(w.laps[ME]>n){const l=w.lap[ME];if(!bestMe||l<bestMe)bestMe=l;lapFlash=2.5;big('Lap '+w.laps[ME]+': '+l.toFixed(2)+' s')}
     for(let i=0;i<4;i++){if(w.laps[i]>b[i]&&(!bestAI||w.lap[i]<bestAI))bestAI=w.lap[i];
       if(w.state[i]===2&&w.t-w.out[i]>180){const o=[w.prog[i],w.top[i],w.laps[i],w.lapT[i],w.lap[i]],s=w.s[i];C.place(w,i,s,0);[w.prog[i],w.top[i],w.laps[i],w.lapT[i],w.lap[i]]=o;w.mark[i]=-1e9;dead[i]=0}}}
-  else if(!over){if(C.step(w,false))over=1e-6;if(w.t%12===0)for(let i=0;i<POP;i++)if(w.state[i]===1&&!w.laps[i]&&plen[i]<PL){const o=(i*PL+plen[i]++)*3;path[o]=w.x[i];path[o+1]=w.z[i];path[o+2]=hypot(w.u[i],w.v[i])}}
+  else if(!over){// A race goes on until the car that the visitor picked has finished or crashed (45 seconds at most)
+    if(C.step(w,false)&&!((follow==='best'||typeof follow==='number')&&w.state[lead]===1&&w.t<45*C.HZ)){over=1e-6;big(w.laps[lead]?'Lap done: '+w.lap[lead].toFixed(1)+' s':'Next generation')}if(w.t%12===0)for(let i=0;i<POP;i++)if(w.state[i]===1&&!w.laps[i]&&plen[i]<PL){const o=(i*PL+plen[i]++)*3;path[o]=w.x[i];path[o+1]=w.z[i];path[o+2]=hypot(w.u[i],w.v[i])}}
   for(let i=0;i<N-1;i++)if(w.state[i]===2&&!dead[i]){dead[i]=1;outAt[i]=clock;if(shows(i))burst(i);if(mode==='learn'&&i<POP&&hypot(w.u[i],w.v[i])>2){heat[min(129,floor(w.s[i]/w.T.L*130))*2+(w.off[i]>0?1:0)]++;marks=true}}};
 const hop=(from,to)=>{cam.off[0]+=w.x[from]-w.x[to];cam.off[2]+=w.z[from]-w.z[to]};
 const chooseLead=dt=>{if(mode==='race'){if(lead!==ME){hop(lead,ME);lead=ME}return}
@@ -25351,8 +25352,8 @@ toy(c,dt=>{
   if(!w)return;clock+=dt;wake+=run?dt:0;
   if(run){
     if(mode==='race'){const n=Math.ceil(count-.6);if(count>0){count-=dt;big(count>.6?String(n):'Go')}else if(lapFlash>0)lapFlash-=dt;else big('')}
-    if(mode!=='draw'){if(over&&!fast){over+=dt;if(over>.9){record(C.breed(w,rand));startRace();numbers();if(sinceSwoop>16){swoop=1.5;sinceSwoop=0}}}
-      if(fast){if(!asking){asking=true;W.postMessage({k:'go',id:job})}if(over)over+=dt;if(news&&(over>.7||w.t*DT>9)){adopt();startRace();if(sinceSwoop>16){swoop=1.5;sinceSwoop=0}}else if(over>.7)startRace()}
+    if(mode!=='draw'){if(over&&!fast){over+=dt;if(over>1.4){record(C.breed(w,rand));startRace();numbers();if(sinceSwoop>16){swoop=1.5;sinceSwoop=0}}}
+      if(fast){if(!asking){asking=true;W.postMessage({k:'go',id:job})}if(over)over+=dt;if(news&&over>1.4){adopt();startRace();if(sinceSwoop>16){swoop=1.5;sinceSwoop=0}}else if(over>1.4)startRace()}
       acc+=dt*pace;let n=0;while(acc>=DT&&n++<14){acc-=DT;tick()}al=over||(mode==='race'&&count>.6)?1:min(1,acc/DT)}}
   chooseLead(dt);hAcc+=run?dt*pace:0;if(hAcc>1/30){hAcc%=1/30;head=(head+1)%K}
   aim(dt);const g=fill();scene(dt);

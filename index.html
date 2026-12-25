@@ -1604,33 +1604,40 @@ main{transform-origin:50% var(--oy,50%)}
 
 #drive{overflow:hidden}
 #drive [hidden]{display:none!important}
-#drive #drive-c{height:min(88vh,860px);min-height:700px;touch-action:pan-y;cursor:grab}
+#drive .top{padding-bottom:18px}
+#drive .drive-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:0 max(5vw,16px) 14px}
+#drive .drive-row .tools{align-items:center;padding:0}
+#drive .drive-row .tools>span{color:var(--dim);font-size:15px}
+#drive .drive-row button{padding:0 13px}
+#drive .drive-row output{display:inline-block;min-width:3.2em;font-variant-numeric:tabular-nums}
+#drive .drive-stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;border-block:1px solid var(--line)}
+#drive .drive-pic{position:relative;overflow:hidden}
+#drive #drive-c{height:min(76vh,720px);min-height:540px;touch-action:pan-y;cursor:grab}
 #drive #drive-c.drive-pen{touch-action:none;cursor:crosshair}
 #drive #drive-c:focus-visible{outline-offset:-3px}
-#drive .top{position:absolute;inset:0 0 auto;z-index:1;pointer-events:none;padding-bottom:44px}
-#drive .top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#000d,#0009 60%,#0000)}
-#drive .top>div:first-child{flex-basis:600px}
-#drive .tools>*{pointer-events:auto}
-#drive button:not(:hover):not([aria-pressed=true]){background-color:#000a}
-#drive .drive-hud{position:absolute;inset:auto max(5vw,16px) 26px;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:24px;pointer-events:none}
-#drive .drive-nums{background:#0009;box-shadow:0 0 34px 26px #0009;width:430px;display:grid;gap:10px;font-size:15px;line-height:1.4}
+#drive .drive-side{border-left:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+#drive .drive-side h3{margin:0;font:400 15px/1.3 var(--head)}
+#drive #drive-board{display:grid;gap:2px}
+#drive #drive-board button{display:grid;grid-template-columns:1.4em 1fr auto 3.2em;gap:8px;width:100%;min-height:30px;height:30px;padding:0 8px;border-color:transparent;text-align:left;font-size:14px;font-variant-numeric:tabular-nums;align-items:center;background-image:linear-gradient(#a9d6ea2e,#a9d6ea2e);background-repeat:no-repeat;background-size:var(--far,0%) 100%;background-position:0 0;background-color:#0000;transition:none}
+#drive #drive-board button[aria-pressed=true]{background-color:#ff4a1c33;border-color:var(--acc);color:var(--ink)}
+#drive #drive-board span:last-child{text-align:right}
+#drive .drive-out{color:var(--dim)}
+#drive #drive-net{width:100%;flex:1 1 200px;min-height:200px;height:200px}
+#drive .drive-foot{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:16px 48px;padding:18px max(5vw,16px) 30px;font-size:15px;line-height:1.4}
 #drive dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0}
 #drive dt{font-size:14px;color:var(--dim)}
-#drive dd{margin:0;font:400 22px/1.3 var(--head);font-variant-numeric:tabular-nums;white-space:nowrap}
-#drive #drive-hist{height:52px}
-#drive small{color:var(--dim);font-size:14px;min-height:2.8em}
-#drive #drive-net{width:330px;height:270px;flex:none;background:#0009;box-shadow:0 0 34px 26px #0009}
-#drive .drive-tag{position:absolute;left:0;top:0;pointer-events:none;font-size:14px;line-height:1;padding:5px 8px;background:#000b;border:1px solid var(--line);color:var(--dim);white-space:nowrap;visibility:hidden}
+#drive dd{margin:0;font:400 20px/1.3 var(--head);font-variant-numeric:tabular-nums;white-space:nowrap}
+#drive #drive-hist{height:96px}
+#drive small{display:block;color:var(--dim);font-size:14px;line-height:1.4}
+#drive #drive-say{min-height:2.8em;margin-top:10px}
+#drive .drive-tag{position:absolute;left:0;top:0;pointer-events:none;font-size:14px;line-height:1;padding:5px 8px;background:#000c;border:1px solid var(--line);color:var(--ink);white-space:nowrap;visibility:hidden}
 #drive #drive-big{position:absolute;left:0;right:0;top:46%;text-align:center;font:400 clamp(22px,4vw,52px)/1.2 var(--head);pointer-events:none;text-transform:uppercase;text-shadow:0 0 24px #000}
-@media(max-width:800px){
-#drive .top{position:relative;padding-bottom:20px}
-#drive .top>div:first-child{flex:0 0 100%}
-#drive button{padding:0 13px}
-#drive #drive-c{height:min(66vh,560px);min-height:400px}
-#drive .drive-hud{position:relative;inset:auto;flex-direction:column;align-items:stretch;padding:16px max(5vw,16px) 32px}
-#drive .drive-nums{width:auto}
-#drive #drive-net{width:100%;height:270px}
-#drive dd{font-size:18px}
+@media(max-width:900px){
+#drive .drive-stage{grid-template-columns:minmax(0,1fr)}
+#drive .drive-side{border-left:0;border-top:1px solid var(--line)}
+#drive #drive-c{height:min(56vh,460px);min-height:300px}
+#drive .drive-foot{grid-template-columns:minmax(0,1fr)}
+#drive dd{font-size:17px}
 }
 
 #robot{background:#000;color:var(--ink);padding-bottom:clamp(36px,6vw,72px)}
@@ -2748,17 +2755,32 @@ main{transform-origin:50% var(--oy,50%)}
 <section id="drive">
   <div class="top"><div><h2>Teach AI to race</h2>
     <p>Each car has a tiny neural network that knows only its distance to the walls, its speed and its slide. After each race, the best networks are copied with small random changes. Nobody shows them how to steer.</p></div>
-  <div class="tools"><button id="drive-draw" aria-pressed="false">Draw a track</button><button id="drive-new">New track</button><button id="drive-fast" aria-pressed="false">Fast forward</button><button id="drive-me" aria-pressed="false">Race me</button><button id="drive-reset">Reset learning</button></div></div>
-  <div style="position:relative"><canvas id="drive-c" tabindex="0" aria-label="Futuristic cars learning to race on a wet circuit at night. Drag to look around. In a race, drive with the arrow keys or WASD."></canvas>
-  <span class="drive-tag" id="drive-tag"></span><div id="drive-big" aria-live="polite"></div></div>
-  <div class="drive-hud">
-    <div class="drive-nums">
+  <div class="tools"><button id="drive-run">Pause</button><button id="drive-draw" aria-pressed="false">Draw a track</button><button id="drive-new">New track</button><button id="drive-fast" aria-pressed="false">Fast forward</button><button id="drive-me" aria-pressed="false">Race me</button><button id="drive-reset">Reset learning</button></div></div>
+  <div class="drive-row">
+    <div class="tools" role="group" aria-label="Camera"><span>Camera</span><button data-v="top" aria-pressed="true">Whole track</button><button data-v="chase" aria-pressed="false">Behind the car</button><button data-v="on" aria-pressed="false">On board</button><button data-v="auto" aria-pressed="false">Automatic</button><label>Zoom <input id="drive-zoom" type="range" min="0" max="1" step="0.01" value="0"></label></div>
+    <div class="tools" role="group" aria-label="Car to watch"><span>Watch</span><button data-f="lead" aria-pressed="true">Leader</button><button data-f="fast" aria-pressed="false">Fastest right now</button><button data-f="best" aria-pressed="false">Best learner</button><button id="drive-prev" aria-label="Previous car">&larr;</button><button id="drive-next" aria-label="Next car">&rarr;</button></div>
+  </div>
+  <div class="drive-stage">
+    <div class="drive-pic"><canvas id="drive-c" tabindex="0" aria-label="Cars learning to race on a circuit at night. Click a car to watch it. Drag to move the camera. In a race, drive with the arrow keys or WASD."></canvas>
+    <span class="drive-tag" id="drive-tag"></span><span class="drive-tag" id="drive-t0"></span><span class="drive-tag" id="drive-t1"></span><span class="drive-tag" id="drive-t2"></span><span class="drive-tag" id="drive-t3"></span><div id="drive-big" aria-live="polite"></div></div>
+    <div class="drive-side">
+      <h3>Race order</h3><div id="drive-board"></div>
+      <h3 id="drive-who">Leader</h3><small id="drive-info"></small>
+      <canvas id="drive-net" role="img" aria-label="The watched car's neural network, live: nine distances, speed and slide on the left, eight hidden neurons, steering and pedals on the right"></canvas>
+    </div>
+  </div>
+  <div class="drive-row" style="padding-top:14px">
+    <div class="tools" role="group" aria-label="Show"><span>Show</span><button data-s="speed" aria-pressed="true">Speed trails</button><button data-s="line" aria-pressed="true">Best line</button><button data-s="heat" aria-pressed="true">Crash map</button><button data-s="rays" aria-pressed="true">What it senses</button><button data-s="names" aria-pressed="true">Labels</button><button data-s="rest" aria-pressed="true">Other cars</button><button data-s="old" aria-pressed="false">Generation 1</button></div>
+    <div class="tools"><label>Speed <input id="drive-pace" type="range" min="-3" max="1.6" step="0.1" value="0"><output id="drive-pace-o">1&times;</output></label></div>
+  </div>
+  <div class="drive-foot">
+    <div>
       <dl id="drive-learn"><div><dt>Generation</dt><dd id="drive-gen">1</dd></div><div><dt>Best lap</dt><dd id="drive-best">None yet</dd></div><div><dt>Finished a lap</dt><dd id="drive-fin">0%</dd></div></dl>
       <dl id="drive-race" hidden><div><dt id="drive-lapno">Your lap 1</dt><dd id="drive-now">0.0 s</dd></div><div><dt>Your best</dt><dd id="drive-mine">None yet</dd></div><div><dt>AI best</dt><dd id="drive-ai">None yet</dd></div></dl>
-      <canvas id="drive-hist" role="img" aria-label="Bars showing how much of a lap the best car of each generation covered"></canvas>
       <small id="drive-say"></small>
     </div>
-    <canvas id="drive-net" role="img" aria-label="The leader's neural network, live: nine distances, speed and slide on the left, eight hidden neurons, steering and pedals on the right"></canvas>
+    <div><canvas id="drive-hist" role="img" aria-label="Learning so far: how far the best car of each generation got, how many finished, and the best lap time"></canvas>
+    <small>One bar for each generation. Blue: how far the best car got. Orange: share of cars that finished. White line: best lap time, lower is faster.</small></div>
   </div>
 </section>
 
@@ -25086,13 +25108,13 @@ const pP=shader(gl,HD+`layout(location=3)in vec4 A;layout(location=4)in vec4 B;u
 in vec2 v;in vec4 vB;out vec4 o;void main(){float x=v.x-2.,k=step(.5,vB.z),w=.75+x*.17,f=x>0.?exp(-v.y*v.y/(w*w))*exp(-x*.17)*smoothstep(0.,1.5,x)*smoothstep(18.,10.,x):0.,t=exp(-dot(v+vec2(3,0),v+vec2(3,0))*.7);
 o=vec4((vec3(.55,.68,.76)*f*mix(.10,.5,k)+vec3(1.,.22,.06)*t*mix(.05,.25,k))*vB.y,1);}`);
 // Trails: every car's last two seconds are kept in a small texture, one row a car
-const K=64,pT=shader(gl,HD+`uniform sampler2D uH;uniform mat4 uV;uniform vec2 uR;uniform float uF,uHead,uK,uMode,uLead,uN;out vec4 v;out float e;
+const K=64,pT=shader(gl,HD+`uniform sampler2D uH;uniform mat4 uV;uniform vec2 uR;uniform float uF,uHead,uK,uMode,uLead,uN,uTop;out vec4 v;out float e;out float sp;
 vec4 g(int k,int c){return texelFetch(uH,ivec2((int(uHead)-k+64)%64,c),0);}
 vec4 P(vec4 t,float s){float a=cos(t.z),b=sin(t.z),x=uMode>.5?-1.35:-2.25,z=s*(uMode>.5?.84:.72);return uV*vec4(t.x+x*a-z*b,(uMode>.5?.015:.6)*uF,t.y+x*b+z*a,1);}
 void main(){int c=gl_InstanceID>>1,i=min(gl_VertexID>>1,62);float s=(gl_InstanceID&1)==0?1.:-1.,sd=(gl_VertexID&1)==0?1.:-1.;vec4 a=g(i,c),b=g(i+1,c);bool cut=a.w<0.||b.w<0.||length(a.xy-b.xy)>6.;
-vec4 p=P(a,s),q=P(b,s);vec2 d=(p.xy/max(p.w,.1)-q.xy/max(q.w,.1))*uR;d=length(d)>1e-4?normalize(d):vec2(1,0);float w=uMode>.5?.11:.022,px=w*uK/max(p.w,.5),r=max(px,.6),L=float(c)==uLead?1.:0.;
-float f=1.-float(i)/62.;e=sd;v=vec4(L,min(1.,px/.6)*(uMode>.5?f*clamp(a.w,0.,1.)*mix(.4,1.1,L)*smoothstep(1.,7.,p.w):f*f*mix(.3,1.15,L)*smoothstep(1.,9.,p.w)),uMode,float(c)>=uN?1.:0.);if(c==${ME})v.x=2.;
-if(p.w>.3)p.xy+=vec2(-d.y,d.x)*sd*r/uR*2.*p.w;gl_Position=p;if(cut||p.w<.3||q.w<.3)gl_Position=vec4(0,0,-9,1);}`,HD+`in vec4 v;in float e;out vec4 o;void main(){vec3 c=v.z>.5?vec3(1.,.3,.08):v.x>1.5?vec3(.8,.93,1.):v.x>.5?vec3(1.,.27,.08):vec3(.4,.66,.78);o=vec4(c*v.y*(v.w>.5&&v.x<.5?.25:1.)*(1.-e*e*.6),1);}`);
+vec4 p=P(a,s),q=P(b,s);vec2 d=(p.xy/max(p.w,.1)-q.xy/max(q.w,.1))*uR;d=length(d)>1e-4?normalize(d):vec2(1,0);sp=floor(a.w)/48.;float w=uMode>.5?.11:.022,px=max(w*uK/max(p.w,.5),uTop*(uMode>.5?0.:.55)),r=max(px,mix(.6,1.,uTop)),L=float(c)==uLead?1.:0.;
+float f=1.-float(i)/62.;e=sd;v=vec4(L,min(1.,px/.6)*(uMode>.5?f*fract(max(a.w,0.))*mix(.4,1.1,L)*smoothstep(1.,7.,p.w):f*f*mix(.3,1.15,L)*smoothstep(1.,9.,p.w)),uMode,float(c)>=uN?1.:0.);if(c==${ME})v.x=2.;
+if(p.w>.3)p.xy+=vec2(-d.y,d.x)*sd*r/uR*2.*p.w;gl_Position=p;if(cut||p.w<.3||q.w<.3)gl_Position=vec4(0,0,-9,1);}`,HD+`in vec4 v;in float e,sp;uniform float uSp;out vec4 o;void main(){vec3 hot=sp<.5?mix(vec3(.12,.3,.75),vec3(.7,.9,1.),sp*2.):mix(vec3(.7,.9,1.),vec3(1.,.3,.06),min(1.,sp*2.-1.));vec3 c=v.z<.5&&uSp>.5?hot*(v.x>.5?1.6:.5):v.z>.5?vec3(1.,.3,.08):v.x>1.5?vec3(.8,.93,1.):v.x>.5?vec3(1.,.27,.08):vec3(.4,.66,.78);o=vec4(c*v.y*(v.w>.5&&v.x<.5?.25:1.)*(1.-e*e*.6),1);}`);
 // Lines of light with a real width, never thinner than a hairline
 const pL=shader(gl,HD+`layout(location=0)in vec4 a;layout(location=1)in vec4 b;layout(location=2)in vec4 k;layout(location=3)in vec2 m;uniform mat4 uV;uniform vec2 uR;uniform float uF,uK;out vec4 v;out vec3 q;
 void main(){vec4 p=uV*vec4(a.x,a.y*uF,a.z,1),r=uV*vec4(b.x,b.y*uF,b.z,1);if(p.w<.2&&r.w<.2){gl_Position=vec4(0,0,-9,1);return;}if(p.w<.2)p=mix(p,r,(.2-p.w)/(r.w-p.w));if(r.w<.2)r=mix(r,p,(.2-r.w)/(p.w-r.w));
@@ -25164,14 +25186,22 @@ const ns1=x=>.5+.5*sin(x)*cos(x*.7+1);
 /* ================= 4. The show ================= */
 let seed=(Math.random()*2**31)|0,rand=C.seeded(seed),w=null,F0=null,gen=1,mode='learn',fast=false,run=!calm,job=0,asked=0,best=0,log=[],lastFin=0,news=null,asking=false,shown=1;
 let acc=0,al=1,lead=0,leadOut=0,leadFor=0,over=0,count=0,clock=0,keys={},pen=null,stroke=[],look={yaw:0,pit:0,t:9},grab=null,swoop=1.5,sinceSwoop=0,bestMe=0,bestAI=0,skilled=false,lapFlash=0,sparks=[],outAt=new Float32Array(N),dead=new Uint8Array(N),wake=0;
+// What the visitor chose: camera, car to watch (a rule or a car number), pace, and what to show
+let view='top',back='',follow='lead',pace=1,quick=0,quickFor=0,box=[196,122];
+const show={speed:true,line:true,heat:true,rays:true,names:true,rest:true,old:false},zoom={top:0,chase:.5,on:0,auto:.5},pan=[0,0];
+const shows=i=>i===lead||i===ME||(i<POP?show.rest:show.old);
+// The path of every car in this race, ten points a second, and the best one seen on this track. Crashes are counted along both walls.
+const PL=460,path=new Float32Array(POP*PL*3),plen=new Uint16Array(POP),line1={p:null,lap:0,far:0},heat=new Float32Array(260);let marks=true;
+const forget=()=>{line1.p=null;line1.lap=line1.far=0;heat.fill(0);plen.fill(0);marks=true};
+const keepLine=()=>{let b=0;for(let i=1;i<POP;i++)if(C.score(w,i)>C.score(w,b))b=i;const n=plen[b],lap=w.lap[b],far=w.top[b];if(n>4&&(lap?!line1.lap||lap<line1.lap:!line1.lap&&far>line1.far)){line1.p=path.slice(b*PL*3,(b*PL+n)*3);line1.lap=lap;line1.far=far;marks=true}plen.fill(0)};
 const say=t=>{if($('drive-say').textContent!==t)$('drive-say').textContent=t},big=t=>{if($('drive-big').textContent!==t)$('drive-big').textContent=t},press=(id,on)=>$('drive-'+id).setAttribute('aria-pressed',on),sec=t=>t?t.toFixed(1)+' s':'None yet';
-const FACT='White car: leader. Faint cars: copies of generation 1, for comparison. Cars drive through each other.';
+const FACT='Orange light: the car you are watching. Click any car to watch it. Cars drive through each other. The best line and crash map come from the races you see here.';
 const numbers=()=>{$('drive-gen').textContent=gen;$('drive-best').textContent=sec(best);$('drive-fin').textContent=round(lastFin*100)+'%';chart()};
 const askTrack=(pts)=>{asked++;W.postMessage(pts?{k:'track',pts,id:asked}:{k:'track',seed:(Math.random()*2**31)|0,id:asked})};
 const clearTrails=()=>{gl.bindTexture(gl.TEXTURE_2D,hTex);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,K,N,gl.RGBA,gl.FLOAT,new Float32Array(K*N*4).fill(-1))};
-const startRace=()=>{C.lineUp(w);acc=over=0;lead=0;leadOut=0;dead.fill(0);outAt.fill(0);sparks.length=0;clearTrails();shown=gen};
+const startRace=()=>{if(w.t)keepLine();const ox=w.x[lead],oz=w.z[lead],on=w.t>0;C.lineUp(w);acc=over=0;lead=typeof follow==='number'?follow:0;if(on){cam.off[0]+=ox-w.x[lead];cam.off[2]+=oz-w.z[lead]}leadOut=0;dead.fill(0);outAt.fill(0);sparks.length=0;clearTrails();shown=gen};
 const setTrack=P=>{F0=P;const T=C.bake(P),nw=C.makeWorld(T);
-  if(w){nw.genes.set(w.genes);for(let c=0;c<N-1;c++)C.grow(nw,c)}else C.randomise(nw,rand);w=nw;buildTrack(T);best=0;lastFin=0;log=[];bestMe=bestAI=0;startRace();swoop=1.3;if(fast)train();numbers()};
+  if(w){nw.genes.set(w.genes);for(let c=0;c<N-1;c++)C.grow(nw,c)}else C.randomise(nw,rand);w=nw;buildTrack(T);forget();box=[0,0];for(let i=0;i<T.n;i++){box[0]=max(box[0],abs(T.x[i]));box[1]=max(box[1],abs(T.z[i]))}pan[0]=pan[1]=0;best=0;lastFin=0;log=[];bestMe=bestAI=0;startRace();swoop=1.3;if(fast)train();numbers()};
 const train=()=>{job++;news=null;asking=false;W.postMessage({k:'train',P:F0,genes:w.genes.slice(),s:rand.s,id:job})};
 const record=r=>{log.push(r);if(log.length>400)log.shift();lastFin=r.fin;if(r.fin)skilled=true;if(r.lap&&(!best||r.lap<best))best=r.lap;gen++};
 const adopt=()=>{if(!news)return;w.genes.set(news.genes);for(let c=0;c<POP;c++)C.grow(w,c);rand.s=news.s;news=null};
@@ -25181,14 +25211,24 @@ W.onmessage=e=>{const m=e.data;if(!c.isConnected){W.terminate();return}
 askTrack();
 const setFast=on=>{if(on===fast||!w)return;fast=on;press('fast',on);if(on){run=true;if(over){record(C.breed(w,rand));startRace();numbers()}train()}else{job++;adopt();startRace()}};
 const setMode=m=>{if(m===mode)return;const was=mode;mode=m;press('draw',m==='draw');press('me',m==='race');c.classList.toggle('drive-pen',m!=='learn');$('drive-net').style.visibility=m==='draw'?'hidden':'';c.style.touchAction='';$('drive-learn').hidden=m==='race';$('drive-race').hidden=m!=='race';big('');stroke=[];pen=null;keys={};
-  if(was==='race'&&w)startRace();if(m==='draw')big('Draw a loop');if(m==='race')raceStart();swoop=0;run=true};
+  if(was==='race'&&w)startRace();if(was==='race'&&back){setView(back);back=''}if(m==='race'&&view==='top'){back=view;setView('chase')}if(m==='draw')big('Draw a loop');if(m==='race')raceStart();swoop=0;run=true};
 const raceStart=()=>{if(fast)setFast(false);if(over){record(C.breed(w,rand));over=0;numbers()}
   C.lineUp(w);for(let c=0;c<ME;c++)if(c>3)w.state[c]=0;for(let c=0;c<4;c++)C.place(w,c,-3-(c>>1)*7,(c&1?-3:3)+(c>>1?1.2:0));C.place(w,ME,-17,0);acc=0;count=3.6;clearTrails();dead.fill(0);sparks.length=0;lead=0;bestMe=bestAI=0;c.focus({preventScroll:true})};
+const each=(k,f)=>document.querySelectorAll('#drive [data-'+k+']').forEach(b=>f(b,b.dataset[k]));
+const setView=v=>{view=v;marks=true;swoop=0;pan[0]=pan[1]=0;look.yaw=look.pit=0;each('v',(b,k)=>b.setAttribute('aria-pressed',k===v));const z=$('drive-zoom');z.value=zoom[v];z.disabled=v==='on'||v==='auto'};
+const setFollow=f=>{follow=f;pan[0]=pan[1]=0;quickFor=9;each('f',(b,k)=>b.setAttribute('aria-pressed',k===f))};
+each('v',(b,k)=>b.onclick=()=>{back='';setView(k)});each('f',(b,k)=>b.onclick=()=>setFollow(k));
+each('s',(b,k)=>b.onclick=()=>{show[k]=!show[k];b.setAttribute('aria-pressed',show[k]);marks=true});
+$('drive-zoom').oninput=e=>{zoom[view]=+e.target.value};
+$('drive-pace').oninput=e=>{pace=2**+e.target.value;$('drive-pace-o').textContent=pace.toFixed(pace<1?2:1).replace(/\.0$/,'')+'\u00d7'};
+const turn=d=>{if(!w)return;let i=lead;for(let k=0;k<POP;k++){i=(i+d+POP)%POP;if(w.state[i]===1)break}setFollow(i)};
+$('drive-prev').onclick=()=>turn(-1);$('drive-next').onclick=()=>turn(1);
+$('drive-run').onclick=()=>{run=!run};
 $('drive-draw').onclick=()=>setMode(mode==='draw'?'learn':'draw');
 $('drive-new').onclick=()=>{run=true;if(mode==='draw')setMode('learn');askTrack()};
 $('drive-fast').onclick=()=>{if(mode!=='learn')setMode('learn');setFast(!fast)};
 $('drive-me').onclick=()=>{if(w)setMode(mode==='race'?'learn':'race')};
-$('drive-reset').onclick=()=>{if(!w)return;run=true;if(mode!=='learn')setMode('learn');job++;news=null;asking=false;seed=(Math.random()*2**31)|0;rand=C.seeded(seed);C.randomise(w,rand);gen=1;skilled=false;best=lastFin=0;log=[];startRace();swoop=1.5;if(fast)train();numbers()};
+$('drive-reset').onclick=()=>{if(!w)return;run=true;if(mode!=='learn')setMode('learn');job++;news=null;asking=false;seed=(Math.random()*2**31)|0;rand=C.seeded(seed);C.randomise(w,rand);w.t=0;forget();gen=1;skilled=false;best=lastFin=0;log=[];startRace();swoop=1.5;if(fast)train();numbers()};
 
 // Steering for the visitor, with a little help: the wheels turn less at speed and point into a slide
 const KEY={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'b',s:'b',' ':'b'};
@@ -25205,12 +25245,14 @@ const pick=(x,y)=>{const a=(x/CW*2-1-cam.sx)*cam.fov*CW/CH,b=(1-y/CH*2-cam.sy)*c
 c.addEventListener('pointerdown',e=>{if(e.button)return;const p=at(c,e);
   if(mode==='draw'){c.setPointerCapture(e.pointerId);stroke=[pick(...p)];pen={id:e.pointerId};big('');return}
   if(mode==='race'){if(pen){pen.two=e.pointerId;return}c.setPointerCapture(e.pointerId);pen={id:e.pointerId,x:p[0],s:0};return}
-  grab={id:e.pointerId,x:p[0],y:p[1]};c.setPointerCapture(e.pointerId);run=true});
+  grab={id:e.pointerId,x:p[0],y:p[1],far:0};c.setPointerCapture(e.pointerId)});
 c.addEventListener('pointermove',e=>{const p=at(c,e);
   if(mode==='draw'&&pen?.id===e.pointerId){const q=pick(...p),l=stroke[stroke.length-1];if(hypot(q[0]-l[0],q[1]-l[1])>3&&stroke.length<900)stroke.push(q)}
   else if(mode==='race'&&pen?.id===e.pointerId)pen.s=(p[0]-pen.x)/min(90,CW*.2);
-  else if(grab?.id===e.pointerId){look.yaw-=(p[0]-grab.x)*.007;look.pit=clamp(look.pit+(p[1]-grab.y)*.005,-.25,1.1);look.t=0;grab.x=p[0];grab.y=p[1]}});
-const drop=e=>{if(grab?.id===e.pointerId)grab=null;if(!pen)return;if(pen.two===e.pointerId){pen.two=0;return}if(pen.id!==e.pointerId)return;pen=null;
+  else if(grab?.id===e.pointerId){grab.far+=abs(p[0]-grab.x)+abs(p[1]-grab.y);if(view==='top'){const a=pick(grab.x,grab.y),b=pick(...p);pan[0]=clamp(pan[0]+a[0]-b[0],-220,220);pan[1]=clamp(pan[1]+a[1]-b[1],-150,150);grab.x=p[0];grab.y=p[1];return}look.yaw-=(p[0]-grab.x)*.007;look.pit=clamp(look.pit+(p[1]-grab.y)*.005,-.25,1.1);look.t=0;grab.x=p[0];grab.y=p[1]}});
+// A click without a drag watches the nearest car
+const choose=(x,y)=>{let b=-1,q=30;for(let i=0;i<POP;i++){if(!w.state[i]||!shows(i))continue;const p=project2(X(i),.6,Z(i));if(!p)continue;const d=hypot(p[0]-x,p[1]-y)+(w.state[i]===1?0:8);if(d<q){q=d;b=i}}if(b>=0)setFollow(b)};
+const drop=e=>{if(grab?.id===e.pointerId){if(w&&e.type==='pointerup'&&grab.far<6)choose(...at(c,e));grab=null}if(!pen)return;if(pen.two===e.pointerId){pen.two=0;return}if(pen.id!==e.pointerId)return;pen=null;
   if(mode==='draw'){let l=0;for(let i=1;i<stroke.length;i++)l+=hypot(stroke[i][0]-stroke[i-1][0],stroke[i][1]-stroke[i-1][1]);if(e.type==='pointerup'&&stroke.length>8&&l>60){askTrack(stroke);setMode('learn');say('Your drawing was smoothed into a road that a car can drive.')}else{stroke=[];big('Draw a bigger loop')}}};
 c.addEventListener('pointerup',drop);c.addEventListener('pointercancel',drop);
 
@@ -25220,78 +25262,105 @@ const tick=()=>{ // one physics step on screen
     if(w.laps[ME]>n){const l=w.lap[ME];if(!bestMe||l<bestMe)bestMe=l;lapFlash=2.5;big('Lap '+w.laps[ME]+': '+l.toFixed(2)+' s')}
     for(let i=0;i<4;i++){if(w.laps[i]>b[i]&&(!bestAI||w.lap[i]<bestAI))bestAI=w.lap[i];
       if(w.state[i]===2&&w.t-w.out[i]>180){const o=[w.prog[i],w.top[i],w.laps[i],w.lapT[i],w.lap[i]],s=w.s[i];C.place(w,i,s,0);[w.prog[i],w.top[i],w.laps[i],w.lapT[i],w.lap[i]]=o;w.mark[i]=-1e9;dead[i]=0}}}
-  else if(!over&&C.step(w,false)){over=1e-6}
-  for(let i=0;i<N-1;i++)if(w.state[i]===2&&!dead[i]){dead[i]=1;outAt[i]=clock;burst(i)}};
+  else if(!over){if(C.step(w,false))over=1e-6;if(w.t%12===0)for(let i=0;i<POP;i++)if(w.state[i]===1&&!w.laps[i]&&plen[i]<PL){const o=(i*PL+plen[i]++)*3;path[o]=w.x[i];path[o+1]=w.z[i];path[o+2]=hypot(w.u[i],w.v[i])}}
+  for(let i=0;i<N-1;i++)if(w.state[i]===2&&!dead[i]){dead[i]=1;outAt[i]=clock;if(shows(i))burst(i);if(mode==='learn'&&i<POP&&hypot(w.u[i],w.v[i])>2){heat[min(129,floor(w.s[i]/w.T.L*130))*2+(w.off[i]>0?1:0)]++;marks=true}}};
 const hop=(from,to)=>{cam.off[0]+=w.x[from]-w.x[to];cam.off[2]+=w.z[from]-w.z[to]};
 const chooseLead=dt=>{if(mode==='race'){if(lead!==ME){hop(lead,ME);lead=ME}return}
-  let b=-1;for(let i=0;i<POP;i++)if(w.state[i]===1&&(b<0||w.prog[i]>w.prog[b]))b=i;leadOut=w.state[lead]===1?0:leadOut+dt;leadFor+=dt;
-  if(b>=0&&b!==lead&&(w.state[lead]===1?w.prog[b]>w.prog[lead]+9&&leadFor>3:leadOut>.8)){hop(lead,b);lead=b;leadOut=leadFor=0}};
+  let b=-1,f=-1;const v=i=>hypot(w.u[i],w.v[i]);for(let i=0;i<POP;i++)if(w.state[i]===1){if(b<0||w.prog[i]>w.prog[b])b=i;if(f<0||v(i)>v(f))f=i}ahead=b;
+  // The fastest car keeps its title for a moment, so that the camera does not flicker between two equal cars
+  quickFor+=dt;if(f>=0&&f!==quick&&(w.state[quick]!==1||(quickFor>1.5&&v(f)>v(quick)+1.5))){quick=f;quickFor=0}
+  leadOut=w.state[lead]===1?0:leadOut+dt;leadFor+=dt;let to=lead;
+  if(follow==='lead'){if(b>=0&&b!==lead&&(w.state[lead]===1?w.prog[b]>w.prog[lead]+(view==='auto'?9:3)&&leadFor>(view==='auto'?3:1):leadOut>.8))to=b}else if(follow==='fast'){if(f>=0)to=quick}else to=follow==='best'?0:follow;
+  if(to!==lead){hop(lead,to);lead=to;leadOut=leadFor=0}};
+let ahead=0;
 
 /* ---------- One frame ---------- */
 const X=i=>w.px[i]+(w.x[i]-w.px[i])*al,Z=i=>w.pz[i]+(w.z[i]-w.pz[i])*al,H=i=>w.ph[i]+(w.h[i]-w.ph[i])*al;
 let head=0,hAcc=0,rays=new Float32Array(NR),rayT=0;
 const fill=()=>{let far=POP;for(let i=0;i<N;i++){const o=i*9,s=w.state[i],g=i>=POP&&i<ME,A=g?gInst:inst,q=g?(i-POP)*9:o;
-    A[q]=X(i);A[q+1]=Z(i);A[q+2]=H(i);A[q+3]=0;A[q+4]=s===1?w.slide[i]:0;A[q+5]=s===1?(w.gas[i]<-.2?1.8:1):s===3?.5:.12;A[q+6]=i===ME?2:i===lead?1:0;
-    A[q+7]=!s?0:g?(s===1?1:.55):s===1?1:s===3?clamp(1-(w.t-w.out[i])*DT,0,1):i===lead?1:clamp(1.3-(clock-outAt[i])*2.5,0,1);A[q+8]=w.st[i];if(g){inst[o+7]=0;if(w.prog[i]>w.prog[far])far=i}
-    const k=i*4;hist[k]=A[q];hist[k+1]=A[q+1];hist[k+2]=A[q+2];hist[k+3]=s===1?w.slide[i]:s===2&&clock-outAt[i]<.05?0:-1}
+    A[q]=X(i);A[q+1]=Z(i);A[q+2]=H(i);A[q+3]=0;A[q+4]=s===1?w.slide[i]:0;A[q+5]=s===1?(w.gas[i]<-.2?1.8:1):s===3?.5:.12;A[q+6]=i===ME?2:i===lead?1:0;const vis=shows(i);
+    A[q+7]=!s||!vis?0:g?(s===1?1:.55):s===1?1:s===3?clamp(1-(w.t-w.out[i])*DT,0,1):i===lead?1:clamp(1.3-(clock-outAt[i])*2.5,0,1);A[q+8]=w.st[i];if(g){inst[o+7]=0;if(w.prog[i]>w.prog[far])far=i}
+    const k=i*4;hist[k]=A[q];hist[k+1]=A[q+1];hist[k+2]=A[q+2];hist[k+3]=!shows(i)?-1:s===1?floor(hypot(w.u[i],w.v[i]))+min(.99,w.slide[i]):s===2&&clock-outAt[i]<.05?0:-1}
   gl.bindBuffer(gl.ARRAY_BUFFER,iBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,inst);gl.bindBuffer(gl.ARRAY_BUFFER,gBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,gInst);
   gl.bindTexture(gl.TEXTURE_2D,hTex);gl.texSubImage2D(gl.TEXTURE_2D,0,head,0,1,N,gl.RGBA,gl.FLOAT,hist);return far};
 const scene=(dt,lx,lz)=>{ln=0;
   // Sensor rays of the car that is followed
-  const i=mode==='race'?0:lead;if(mode!=='draw'&&w.state[i]===1){const h=H(i),x=X(i),z=Z(i);let lo=0;for(let k=0;k<NR;k++){rays[k]=C.ray(w.T,x,z,h+C.RAY[k]);if(rays[k]<rays[lo])lo=k}
+  const i=mode==='race'?0:lead;if(show.rays&&mode!=='draw'&&w.state[i]===1){const h=H(i),x=X(i),z=Z(i);let lo=0;for(let k=0;k<NR;k++){rays[k]=C.ray(w.T,x,z,h+C.RAY[k]);if(rays[k]<rays[lo])lo=k}
     for(let k=0;k<NR;k++){const a=h+C.RAY[k],d=rays[k],ex=x+cos(a)*d,ez=z+sin(a)*d,q=k===lo?EMB:ICE,b=min(2.2,d);line(x+cos(a)*b,.42,z+sin(a)*b,.012,ex,.42,ez,.012,q,.75,.35);if(d<C.FAR-1){line(ex,.1,ez,.012,ex,.8,ez,.012,q,1,1);line(ex,.42,ez,.13,ex+.01,.42,ez,.13,q,1.4,1.4,2)}}}
   for(let k=sparks.length;k--;){const s=sparks[k];s.t-=dt;if(s.t<=0){sparks[k]=sparks[sparks.length-1];sparks.pop();continue}s.v-=9.8*dt;s.x+=s.u*dt;s.y=max(.03,s.y+s.v*dt);s.z+=s.q*dt;const f=min(1,s.t*2.5);line(s.x,s.y,s.z,.018,s.x-s.u*.035,s.y-s.v*.035,s.z-s.q*.035,.006,EMB,2.6*f,.6*f)}
   // Seen from high up, every car is a point of light
-  if(cam.up>.08)for(let i=0;i<N;i++)if(w.state[i]===1&&(i<POP||i===ME)){const L=i===lead,r=(L?3.4:2)*cam.up;line(X(i),.8,Z(i),r,X(i)+.01,.8,Z(i),r,L?EMB:ICE,L?2.4:1,L?2.4:1,2)}
+  if(cam.up>.08)for(let i=0;i<N;i++)if(w.state[i]===1&&shows(i)&&(i<POP||i===ME)){const L=i===lead,r=(L?4.2:2)*cam.up/(view==='top'?6**(zoom.top*.6):1);line(X(i),.8,Z(i),r,X(i)+.01,.8,Z(i),r,L?EMB:ICE,L?2.4:1,L?2.4:1,2)}
   if(stroke.length>1)for(let k=1;k<stroke.length;k++){const a=stroke[k-1],b=stroke[k];line(a[0],.3,a[1],.45,b[0],.3,b[1],.45,WHT,1.3,1.3)}
   // Rain, wrapped around the camera
   if(cam.e[1]<60)for(let k=0;k<170;k++){const a=k*12.9898,b=k*78.233,wr=(v,m)=>((v%m)+m)%m,x=cam.e[0]-22+wr(a*7.31-cam.e[0],44),z=cam.e[2]-22+wr(b*3.77-cam.e[2],44),y=wr(k*3.17-wake*19,15);line(x,y,z,.004,x+.05,y+.75,z,.004,ICE,.3,.05)}
-  gl.bindBuffer(gl.ARRAY_BUFFER,lb);gl.bufferSubData(gl.ARRAY_BUFFER,0,lineA,0,ln*14)};
+  gl.bindBuffer(gl.ARRAY_BUFFER,lb);gl.bufferSubData(gl.ARRAY_BUFFER,0,lineA,0,ln*14);if(marks)remark()};
+// The best line, blue where it is slow and orange where it is fast, and a glow on the walls where cars crash
+const MM=PL+260,markA=new Float32Array(MM*14),mb=buf(markA.byteLength,gl.DYNAMIC_DRAW),markV=vao(mb,0,[4,4,4,2],1);let mn=0;
+const tint=v=>{const t=clamp(v/48,0,1),f=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k),M=[.7,.9,1];return t<.5?f([.12,.3,.75],M,t*2):f(M,[1,.3,.06],t*2-1)};
+const remark=()=>{marks=false;mn=0;const T=w.T,p=line1.p;if(show.line&&p)for(let i=3;i<p.length;i+=3){const hi=view==='top',wd=hi?.4:.1,a=hi?.85:.5;put(markA,mn++,p[i-3],.09,p[i-2],wd,p[i],.09,p[i+1],wd,tint(p[i+2]),a,a,0)}
+  if(show.heat){let top=1;for(const v of heat)top=max(top,v);for(let k=0;k<260;k++)if(heat[k]){const a=Math.log1p(heat[k])/Math.log1p(top),d=(k&1?1:-1)*(HW+.3),at=q=>{const i=round(q/130*T.n)%T.n;return[T.x[i]-T.tz[i]*d,T.z[i]+T.tx[i]*d]},p=at(k>>1),q=at((k>>1)+1),hi=view==='top',wd=(hi?1.6:.5)*(.4+a);put(markA,mn++,p[0],hi?1:.1,p[1],wd,q[0],hi?1:.1,q[1],wd,EMB,.15+(hi?1.3:.7)*a,.15+(hi?1.3:.7)*a,1)}}
+  gl.bindBuffer(gl.ARRAY_BUFFER,mb);gl.bufferSubData(gl.ARRAY_BUFFER,0,markA,0,mn*14)};
 const draw=flip=>{const W2=flip<0?mir.w:RW,H2=flip<0?mir.h:RH,k=H2/cam.fov/2,glowing=min(1,hypot(w.u[lead],w.v[lead])/10+.4),use=p=>{gl.useProgram(p.p);gl.uniformMatrix4fv(p.u.uV,false,cam.m);return p.u};
   gl.viewport(0,0,W2,H2);gl.clearColor(.0035,.006,.008,1);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let u;
   if(flip>0){u=use(pF);gl.uniform2f(u.uR,RW,RH);gl.uniform3fv(u.uE,cam.e);gl.uniform4f(u.uL,X(lead),Z(lead),0,glowing);gl.uniform1f(u.uG,archGap);gl.uniform1f(u.uI,1);gl.bindTexture(gl.TEXTURE_2D,mir.t);gl.bindVertexArray(road.v);gl.drawArrays(gl.TRIANGLES,6,road.n-6);gl.drawArrays(gl.TRIANGLES,0,6)}
   u=use(pW);gl.uniform1f(u.uF,flip);gl.uniform3fv(u.uE,cam.e);gl.uniform4f(u.uL,X(lead),Z(lead),0,glowing);gl.bindVertexArray(wall.v);gl.drawArrays(gl.TRIANGLES,0,wall.n);
   u=use(pC);gl.uniform1f(u.uF,flip);gl.uniform1f(u.uGh,0);gl.uniform3fv(u.uE,cam.e);gl.bindVertexArray(carV);gl.drawArraysInstanced(gl.TRIANGLES,0,carN,N);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);
-  if(mode==='learn'){gl.uniform1f(u.uGh,1);gl.enable(gl.CULL_FACE);gl.cullFace(flip>0?gl.BACK:gl.FRONT);gl.disable(gl.CULL_FACE);gl.bindVertexArray(ghostV);gl.drawArraysInstanced(gl.TRIANGLES,0,carN,GHOST)}
+  if(mode==='learn'&&show.old){gl.uniform1f(u.uGh,1);gl.enable(gl.CULL_FACE);gl.cullFace(flip>0?gl.BACK:gl.FRONT);gl.disable(gl.CULL_FACE);gl.bindVertexArray(ghostV);gl.drawArraysInstanced(gl.TRIANGLES,0,carN,GHOST)}
   if(flip>0){use(pP);gl.bindVertexArray(poolV);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,N)}
-  u=use(pT);gl.uniform2f(u.uR,W2,H2);gl.uniform1f(u.uF,flip);gl.uniform1f(u.uHead,head);gl.uniform1f(u.uK,k);gl.uniform1f(u.uLead,lead);gl.uniform1f(u.uN,POP);gl.bindTexture(gl.TEXTURE_2D,hTex);gl.bindVertexArray(empty);
+  u=use(pT);gl.uniform2f(u.uR,W2,H2);gl.uniform1f(u.uF,flip);gl.uniform1f(u.uHead,head);gl.uniform1f(u.uK,k);gl.uniform1f(u.uLead,lead);gl.uniform1f(u.uN,POP);gl.uniform1f(u.uTop,cam.up);gl.uniform1f(u.uSp,show.speed?1:0);gl.bindTexture(gl.TEXTURE_2D,hTex);gl.bindVertexArray(empty);
   for(let m=flip>0?1:0;m>=0;m--){gl.uniform1f(u.uMode,m);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,126,N*2)}
-  u=use(pL);gl.uniform2f(u.uR,W2,H2);gl.uniform1f(u.uF,flip);gl.uniform1f(u.uK,k);gl.bindVertexArray(still.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,still.n);gl.bindVertexArray(lineV);if(ln)gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,ln);
+  u=use(pL);gl.uniform2f(u.uR,W2,H2);gl.uniform1f(u.uF,flip);gl.uniform1f(u.uK,k);gl.bindVertexArray(still.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,still.n);if(flip>0&&mn&&mode!=='draw'){gl.bindVertexArray(markV);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,mn)}gl.bindVertexArray(lineV);if(ln)gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,ln);
   gl.disable(gl.BLEND);gl.depthMask(true)};
 const pass=(to,from,dx,dy,cut)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,to.b);gl.viewport(0,0,to.w,to.h);gl.bindTexture(gl.TEXTURE_2D,from.t);gl.uniform2f(pB.u.uD,dx/to.w,dy/to.h);gl.uniform1f(pB.u.uCut,cut);gl.drawArrays(gl.TRIANGLES,0,3)};
 const post=()=>{gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(empty);gl.useProgram(pB.p);pass(b1,flat,1,0,.25);pass(b2,b1,0,1,0);pass(b3,b2,1,0,0);pass(b4,b3,0,1,0);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,c.width,c.height);gl.useProgram(pX.p);[flat,b2,b4].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t.t)});gl.activeTexture(gl.TEXTURE0);gl.drawArrays(gl.TRIANGLES,0,3)};
 later(()=>{gl.useProgram(pX.p);gl.uniform1i(pX.u.uT,0);gl.uniform1i(pX.u.uA,1);gl.uniform1i(pX.u.uB,2)});
 
-const aim=dt=>{const i=lead,x=X(i),z=Z(i),v=hypot(w.u[i],w.v[i]),k=1-exp(-dt*3.2);look.t+=grab?0:dt;if(look.t>5){const q=exp(-dt*1.5);look.yaw*=q;look.pit*=q}
+const aim=dt=>{const i=lead,x=X(i),z=Z(i),v=hypot(w.u[i],w.v[i]),k=1-exp(-dt*3.2);look.t+=grab?0:dt;if(view==='auto'&&look.t>5){const q=exp(-dt*1.5);look.yaw*=q;look.pit*=q}
   let want=v>3?Math.atan2(w.v[i],w.u[i]):H(i);want=want*.6+(want+Math.atan2(sin(H(i)-want),cos(H(i)-want)))*.4;cam.yaw+=Math.atan2(sin(want-cam.yaw),cos(want-cam.yaw))*(1-exp(-dt*(mode==='race'?5:3)));
   for(let j=0;j<3;j+=2)cam.off[j]*=exp(-dt*2.6);
-  swoop=max(0,swoop-dt);sinceSwoop+=dt;const up=mode==='draw'?1:swoop>0?1:0,rate=mode==='draw'?3:1.7;cam.up+=(up-cam.up)*(1-exp(-dt*rate));const o=cam.up<.002?0:cam.up,top=mode==='draw'?1:0;cam.top=(cam.top||0)+(top-(cam.top||0))*k;
-  const asp=CW/CH,port=clamp((1.5-asp)/.9,0,1),yaw=cam.yaw+look.yaw,pit=clamp((mode==='race'?.24:.2)+look.pit+.1*port,.04,1.35),D=mode==='race'?9.5:10.5+v*.05,fx=x+cam.off[0]+cos(yaw)*2.5,fz=z+cam.off[2]+sin(yaw)*2.5;
+  swoop=max(0,swoop-dt);sinceSwoop+=dt;const flat2=mode==='draw'||view==='top',up=flat2?1:view==='auto'&&swoop>0?1:0,rate=mode==='draw'?3:1.7;cam.up+=(up-cam.up)*(1-exp(-dt*rate));const o=cam.up<.002?0:cam.up,top=flat2?1:0;cam.top=(cam.top||0)+(top-(cam.top||0))*k;
+  const asp=CW/CH,port=clamp((1.5-asp)/.9,0,1),yaw=cam.yaw+look.yaw,pit=clamp((mode==='race'?.24:.2)+look.pit+.1*port,.04,1.35),D=(mode==='race'?9.5:10.5+v*.05)*4**(1-2*zoom[view==='chase'?'chase':'auto']),fx=x+cam.off[0]+cos(yaw)*2.5,fz=z+cam.off[2]+sin(yaw)*2.5;
   const cx=fx-cos(yaw)*cos(pit)*D,cy=1+sin(pit)*D+min(14,hypot(cam.off[0],cam.off[2])*.3),cz=fz-sin(yaw)*cos(pit)*D,ty=1.35;
   // Overview: high and slowly turning, or straight down
-  const land=clamp((CW-800)/300,0,1),R=max(205,300/asp),a=clock*.05+look.yaw,t=cam.top,ox=sin(a)*R*.8*(1-t),oy=R*(.62+look.pit*.4)*(1-t)+max(132/cam.fov*(1.08+.3*land),215/(cam.fov*asp))*t,oz=cos(a)*R*.8*(1-t)+t*.5,m=o*o*(3-2*o);cam.sx=land*(.2*m*(1-t)+.04*(1-m));cam.sy=-land*(.2*m*(1-t)+.12*(1-m)+.16*t);
-  matrix(cx+(ox-cx)*m,cy+(oy-cy)*m,cz+(oz-cz)*m,fx*(1-m),ty*(1-m),fz*(1-m)-(1-t)*m*0)};
+  // Whole track: fits the road into the picture. Zooming in follows the watched car, and dragging moves the map.
+  const f=view==='top'&&mode!=='draw'?6**zoom.top:1,free=mode==='draw',near=clamp(f-1,0,1);cam.f1=(cam.f1||1)+(f-(cam.f1||1))*k;
+  const R=max(205,300/asp),a=clock*.05+look.yaw,t=cam.top,m=o*o*(3-2*o),mx=((x+cam.off[0])*near+(free?0:pan[0])),mz=((z+cam.off[2])*near+(free?0:pan[1]));cam.mx=(cam.mx||0)+(mx-(cam.mx||0))*(1-exp(-dt*9));cam.mz=(cam.mz||0)+(mz-(cam.mz||0))*(1-exp(-dt*9));
+  const bx=(free?C.AX:box[0])+13,bz=(free?C.AZ:box[1])+13,ox=sin(a)*R*.8*(1-t)+cam.mx*t,oy=R*(.62+look.pit*.4)*(1-t)+max(bz/cam.fov,bx/(cam.fov*asp))/cam.f1*t,oz=cos(a)*R*.8*(1-t)+(cam.mz+.5)*t;cam.sx=cam.sy=0;
+  // On board: just above the roof, looking where the car points
+  cam.on=(cam.on||0)+((view==='on'&&mode!=='draw'?1:0)-(cam.on||0))*k;const n=cam.on<.002?0:cam.on,hd=H(i)+look.yaw,gx=x+cam.off[0],gz=z+cam.off[2],px=cx+(gx-cos(hd)*.5-cx)*n,py=cy+(1.5-cy)*n,pz=cz+(gz-sin(hd)*.5-cz)*n,qx=fx+(gx+cos(hd)*12-fx)*n,qy=ty+(.7-look.pit*4-ty)*n,qz=fz+(gz+sin(hd)*12-fz)*n;
+  matrix(px+(ox-px)*m,py+(oy-py)*m,pz+(oz-pz)*m,qx*(1-m)+cam.mx*t*m,qy*(1-m),qz*(1-m)+cam.mz*t*m)};
 const project2=(x,y,z)=>{const m=cam.m,q=m[3]*x+m[7]*y+m[11]*z+m[15];return q<1?null:[((m[0]*x+m[4]*y+m[8]*z+m[12])/q*.5+.5)*CW,(.5-(m[1]*x+m[5]*y+m[9]*z+m[13])/q*.5)*CH,q]};
 const tag=$('drive-tag');let tagText='';
-const showTag=g=>{const p=mode==='learn'&&!cam.top&&cam.up<.3&&w.state[g]&&project2(X(g),1.6,Z(g)),ok=p&&p[2]<75&&p[0]>10&&p[0]<CW-190&&p[1]>CH*.3&&p[1]<CH*.72;tag.style.visibility=ok?'visible':'hidden';if(!ok)return;const t=w.state[g]===1?'Generation 1':'Generation 1 got this far';if(t!==tagText)tag.textContent=tagText=t;tag.style.transform=`translate(${p[0].toFixed(1)}px,${(p[1]-34).toFixed(1)}px)`};
+const showTag=g=>{const p=show.old&&mode==='learn'&&cam.top<.1&&cam.up<.3&&w.state[g]&&project2(X(g),1.6,Z(g)),ok=p&&p[2]<75&&p[0]>10&&p[0]<CW-190&&p[1]>CH*.3&&p[1]<CH*.72;tag.style.visibility=ok?'visible':'hidden';if(!ok)return;const t=w.state[g]===1?'Generation 1':'Generation 1 got this far';if(t!==tagText)tag.textContent=tagText=t;tag.style.transform=`translate(${p[0].toFixed(1)}px,${(p[1]-34).toFixed(1)}px)`};
 
-let slow=0,uiT=0;
+// Labels on the cars that matter, one label for each car
+const tags=[0,1,2,3].map(i=>$('drive-t'+i)),label=()=>{const L=new Map(),name=(i,t)=>{if(i>=0&&w.state[i]&&shows(i))L.set(i,L.has(i)?L.get(i)+', '+t.toLowerCase():t)};
+  if(show.names&&mode==='learn'){if(typeof follow==='number')name(follow,'Car '+(follow+1));name(ahead,'Leader');name(quick,'Fastest');name(0,'Best learner')}
+  const E=[...L],used=[];tags.forEach((el,k)=>{const e=E[k],p=e&&project2(X(e[0]),1.6,Z(e[0])),ok=p&&p[2]<900&&p[0]>4&&p[0]<CW-20&&p[1]>30&&p[1]<CH-4;el.style.visibility=ok?'visible':'hidden';if(!ok)return;if(el.textContent!==e[1])el.textContent=e[1];
+    let y=p[1]-38;const x=min(p[0]+8,CW-e[1].length*7.4-20);const y0=y,dir=y>120?-27:27;for(let n=1;n<5&&used.some(q=>abs(q[1]-y)<26&&abs(q[0]-x)<150);n++)y=y0+n*dir;used.push([x,y]);el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;el.style.borderColor=e[0]===lead?'#ff4a1c':''})};
+// The race order. Each row is a button that watches that car.
+const ROWS=8,board=$('drive-board'),order=[];board.innerHTML='<button><span></span><span></span><span></span><span></span></button>'.repeat(ROWS);[...board.children].forEach((b,k)=>b.onclick=()=>{if(b.car>=0&&b.car<POP)setFollow(b.car)});
+const text=(el,t)=>{if(el.textContent!==t)el.textContent=t},carName=i=>i===ME?'You':i===0&&mode==='learn'?'Best learner':'Car '+(i+1),kmh=i=>round(hypot(w.u[i],w.v[i])*3.6);
+const standings=()=>{order.length=0;for(let i=0;i<N;i++)if(w.state[i]&&(i<POP||i===ME))order.push(i);order.sort((a,b)=>w.top[b]-w.top[a]||a-b);
+  [...board.children].forEach((b,k)=>{const i=k<order.length?order[k]:-1;b.car=i;b.style.visibility=i<0?'hidden':'';if(i<0)return;const s=b.children,on=w.state[i]===1;text(s[0],k+1+'');text(s[1],carName(i));text(s[2],on?kmh(i)+' km/h':w.state[i]===3?'Finished':'Crashed');text(s[3],mode==='race'?'Lap '+(w.laps[i]+1):floor(clamp(w.top[i]/w.T.L,0,1)*100)+'%');b.setAttribute('aria-pressed',i===lead);s[2].className=on?'':'drive-out';b.style.setProperty('--far',clamp(w.top[i]/w.T.L%1.0001,0,1)*100+'%')});
+  const i=mode==='race'?0:lead,p=order.indexOf(i)+1,st=w.state[i];text($('drive-who'),mode==='race'?'AI car 1':carName(i));text($('drive-info'),(i===0&&gen>1&&mode==='learn'?'A copy of last race\u2019s winner. ':'')+(st===1?`${kmh(i)} km/h, place ${p} of ${order.length}. This is its brain, live.`:st===3?`Finished the lap in ${w.lap[i].toFixed(1)} s.`:`Crashed ${floor(clamp(w.top[i]/w.T.L,0,1)*100)}% of the way round. It stays here until the next race.`))};
+let slow=0,uiT=0,bT=0;
 toy(c,dt=>{
   if(!w)return;clock+=dt;wake+=run?dt:0;
   if(run){
     if(mode==='race'){const n=Math.ceil(count-.6);if(count>0){count-=dt;big(count>.6?String(n):'Go')}else if(lapFlash>0)lapFlash-=dt;else big('')}
     if(mode!=='draw'){if(over&&!fast){over+=dt;if(over>.9){record(C.breed(w,rand));startRace();numbers();if(sinceSwoop>16){swoop=1.5;sinceSwoop=0}}}
       if(fast){if(!asking){asking=true;W.postMessage({k:'go',id:job})}if(over)over+=dt;if(news&&(over>.7||w.t*DT>9)){adopt();startRace();if(sinceSwoop>16){swoop=1.5;sinceSwoop=0}}else if(over>.7)startRace()}
-      acc+=dt;let n=0;while(acc>=DT&&n++<8){acc-=DT;tick()}al=over||(mode==='race'&&count>.6)?1:min(1,acc/DT)}}
-  chooseLead(dt);hAcc+=dt;if(hAcc>1/30){hAcc%=1/30;head=(head+1)%K}
+      acc+=dt*pace;let n=0;while(acc>=DT&&n++<14){acc-=DT;tick()}al=over||(mode==='race'&&count>.6)?1:min(1,acc/DT)}}
+  chooseLead(dt);hAcc+=run?dt*pace:0;if(hAcc>1/30){hAcc%=1/30;head=(head+1)%K}
   aim(dt);const g=fill();scene(dt);
   gl.bindFramebuffer(gl.FRAMEBUFFER,mir.b);draw(-1);gl.bindTexture(gl.TEXTURE_2D,mir.t);gl.generateMipmap(gl.TEXTURE_2D);
   gl.bindFramebuffer(gl.FRAMEBUFFER,msF);draw(1);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,msF);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,flat.b);gl.blitFramebuffer(0,0,RW,RH,0,0,RW,RH,gl.COLOR_BUFFER_BIT,gl.NEAREST);post();
-  showTag(g);
-  uiT+=dt;if(uiT>1/30){uiT=0;network();if(mode==='race'){$('drive-lapno').textContent='Your lap '+(w.laps[ME]+1);$('drive-now').textContent=(max(0,w.t*DT-w.lapT[ME])).toFixed(1)+' s';$('drive-mine').textContent=sec(bestMe);$('drive-ai').textContent=sec(bestAI);say((matchMedia('(pointer:coarse)').matches?'Hold and slide sideways to steer. A second finger brakes.':'Arrow keys or WASD to drive. Your steering gets a little help.')+(skilled?'':' The AI has not finished a lap yet, so expect crashes.'))}
-    else if(mode==='draw')say('Draw any loop. Crossings and sharp corners are fixed for you.');else if(fast)say('Training in the background. On screen: generation '+shown+'.');else if(!run)say('Press a button or drag to start the race.');else say(FACT)}
+  showTag(g);label();bT+=dt;if(bT>.15&&mode!=='draw'){bT=0;standings()}
+  uiT+=dt;if(uiT>1/30){uiT=0;network();text($('drive-run'),run?'Pause':'Play');if(mode==='race'){$('drive-lapno').textContent='Your lap '+(w.laps[ME]+1);$('drive-now').textContent=(max(0,w.t*DT-w.lapT[ME])).toFixed(1)+' s';$('drive-mine').textContent=sec(bestMe);$('drive-ai').textContent=sec(bestAI);say((matchMedia('(pointer:coarse)').matches?'Hold and slide sideways to steer. A second finger brakes.':'Arrow keys or WASD to drive. Your steering gets a little help.')+(skilled?'':' The AI has not finished a lap yet, so expect crashes.'))}
+    else if(mode==='draw')say('Draw any loop. Crossings and sharp corners are fixed for you.');else if(fast)say('Training in the background. On screen: generation '+shown+'.');else if(!run)say('Paused. Press Play to carry on. You can still change the camera and click cars.');else say(FACT)}
   // Fewer pixels when the frames are slow
   slow=dt>.024?slow+dt:max(0,slow-dt*2);if(slow>1.5&&res>.5){res*=.75;slow=0;frames()}
 },(W1,H1)=>{CW=W1;CH=H1;frames()},1.5);
@@ -25311,6 +25380,7 @@ const network=()=>{const i=mode==='race'?0:lead,A=w.act,o=i*(NI+NH+NO),B=w.net,q
 toy(nc,()=>{},(a,b,d)=>{nw=a;nh=b;nx.setTransform(d,0,0,d,0,0)});
 // Bars: share of a lap that the best car covered. White line: share of all cars that finished.
 let hw=1,hh=1;const chart=()=>{hx.clearRect(0,0,hw,hh);hx.fillStyle='#2b343c';hx.fillRect(0,hh-1,hw,1);const n=max(24,log.length),b=hw/n;log.forEach((r,i)=>{const y=(hh-4)*r.far;hx.fillStyle=r.lap?'#a9d6ea':'#5d7686';hx.globalAlpha=r.lap?.45:1;hx.fillRect(i*b,hh-1-y,max(1,b-2),y);hx.globalAlpha=1;if(r.fin){hx.fillStyle='#ff4a1c';hx.fillRect(i*b,hh-1-max(2,(hh-4)*r.fin),max(1,b-2),max(2,(hh-4)*r.fin))}})
+  const laps=log.map(r=>r.lap).filter(Boolean);if(laps.length>1){const lo=min(...laps),hi=max(...laps,lo+.5);hx.beginPath();hx.strokeStyle='#f4f7f9';hx.lineWidth=2;let on=false;log.forEach((r,i)=>{if(!r.lap){on=false;return}const x=(i+.5)*b,y=6+(hh-22)*(1-(r.lap-lo)/(hi-lo));on?hx.lineTo(x,y):hx.moveTo(x,y);on=true});hx.stroke()}
   if(!log.length){hx.fillStyle='#9aa7b2';hx.font='500 14px Barlow,sans-serif';hx.fillText('Each race adds a bar: how far the best car got',0,hh/2)}};
 toy(hc,()=>{},(a,b,d)=>{hw=a;hh=b;hx.setTransform(d,0,0,d,0,0);chart()});
 say(FACT);
